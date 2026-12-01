@@ -1,5 +1,5 @@
 /* Service worker da coleta: guarda o app no aparelho para abrir sem internet. */
-const V='coleta-5de0f32587';
+const V='coleta-384a715995';
 const CORE=['./','index.html','manifest.webmanifest','coleta-192.png','coleta-512.png','coleta-apple-touch-icon.png','jsQR.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
